@@ -39,9 +39,14 @@ test('portfolio dataset contains all verified entries without omissions', () => 
   assert.equal(EXPERIENCE[0].overallScore, '91.52%');
   assert.equal(EXPERIENCE[1].organization, 'AFFORDABLE WEAR – Client Project');
   assert.deepEqual(EXPERIENCE[1].technologies, ['Firebase', 'PostgreSQL', 'Vercel', 'Render']);
+  assert.equal(INTERESTS.length, 12);
   assert.ok(INTERESTS.includes('Web Development'));
   assert.ok(INTERESTS.includes('Frontend Developer'));
   assert.ok(INTERESTS.includes('E-Commerce'));
+  const emergingIdx = INTERESTS.indexOf('Emerging Technologies');
+  assert.ok(emergingIdx > 0);
+  assert.equal(INTERESTS[emergingIdx - 1], 'PHP');
+  assert.equal(INTERESTS[emergingIdx + 1], 'Self-Learning');
 });
 
 test('filterProjects separates completed and currently developing projects', () => {

@@ -614,7 +614,9 @@ export const INTERESTS: string[] = [
   'Web Development',
   'Frontend Developer',
   'E-Commerce',
+  'PHP',
   'Emerging Technologies',
+  'Self-Learning',
   'Team Leadership',
   'Time Management',
 ];
