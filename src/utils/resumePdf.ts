@@ -100,11 +100,28 @@ export function buildResumeLines(): PdfLine[] {
       bold: true,
       spacingAfter: 2,
     });
-    lines.push({
-      text: `${exp.summary} Score: ${exp.overallScore} | Grade: ${exp.grade} | Distinction: ${exp.distinction}`,
-      size: 9,
-      spacingAfter: 6,
-    });
+    if (exp.summary && exp.overallScore) {
+      lines.push({
+        text: `${exp.summary} Score: ${exp.overallScore} | Grade: ${exp.grade} | Distinction: ${exp.distinction}`,
+        size: 9,
+        spacingAfter: 6,
+      });
+    } else {
+      if (exp.highlights) {
+        for (const item of exp.highlights) {
+          for (const wrapped of wrapText(`- ${item}`, 94)) {
+            lines.push({ text: wrapped, size: 9, spacingAfter: 1.5 });
+          }
+        }
+      }
+      if (exp.technologies && exp.technologies.length > 0) {
+        lines.push({
+          text: `Technologies: ${exp.technologies.join(', ')}`,
+          size: 8.8,
+          spacingAfter: 6,
+        });
+      }
+    }
   }
 
   lines.push({ text: 'TECHNICAL SKILLS', size: 11, bold: true, spacingAfter: 4 });

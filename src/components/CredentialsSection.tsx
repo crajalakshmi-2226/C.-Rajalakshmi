@@ -9,12 +9,18 @@ import { useSectionInView } from '../hooks/useSectionInView';
 import { filterCertifications, type CertFilter } from '../utils/portfolioFilters';
 import { Reveal } from './Reveal';
 
+const countByGroup = (group: CertFilter) =>
+  group === 'All'
+    ? CERTIFICATIONS.length
+    : CERTIFICATIONS.filter((c) => c.group === group).length;
+
 const CERT_FILTERS: { label: string; value: CertFilter }[] = [
-  { label: 'All (21)', value: 'All' },
-  { label: 'Microsoft (4)', value: 'Microsoft' },
-  { label: 'IBM SkillsBuild (3)', value: 'IBM SkillsBuild' },
-  { label: 'HP LIFE (7)', value: 'HP LIFE' },
-  { label: 'Industry & Labs (7)', value: 'Industry & Labs' },
+  { label: `All (${countByGroup('All')})`, value: 'All' },
+  { label: `Recognitions (${countByGroup('Recognitions')})`, value: 'Recognitions' },
+  { label: `Microsoft (${countByGroup('Microsoft')})`, value: 'Microsoft' },
+  { label: `IBM SkillsBuild (${countByGroup('IBM SkillsBuild')})`, value: 'IBM SkillsBuild' },
+  { label: `HP LIFE (${countByGroup('HP LIFE')})`, value: 'HP LIFE' },
+  { label: `Industry & Labs (${countByGroup('Industry & Labs')})`, value: 'Industry & Labs' },
 ];
 
 export function CredentialsSection() {
@@ -114,27 +120,44 @@ export function CredentialsSection() {
               key={`${groupFilter}-${searchQuery}`}
               className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
             >
-              {visibleCerts.map((cert, idx) => (
-                <Reveal
-                  key={cert.id}
-                  delayMs={Math.min(idx * 20, 200)}
-                  className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0B0B10] p-5 transition-colors duration-150 hover:border-purple-500/40"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-purple-300">
-                      <span className="font-medium">{cert.issuer}</span>
-                      <Award className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+              {visibleCerts.map((cert, idx) => {
+                const isRecognition = cert.group === 'Recognitions';
+                return (
+                  <Reveal
+                    key={cert.id}
+                    delayMs={Math.min(idx * 20, 200)}
+                    className={`flex flex-col justify-between rounded-xl border bg-[#0B0B10] p-5 transition-colors duration-150 ${
+                      isRecognition
+                        ? 'border-fuchsia-500/35 hover:border-fuchsia-400/65'
+                        : 'border-white/[0.08] hover:border-purple-500/40'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-xs text-purple-300">
+                        <span className="font-medium">{cert.issuer}</span>
+                        <Award
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            isRecognition ? 'text-fuchsia-300' : 'text-zinc-500'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <h3 className="mt-2 font-display text-base font-semibold leading-snug text-white">
+                        {cert.title}
+                      </h3>
+                      {cert.note && (
+                        <p className="mt-2.5 text-xs leading-relaxed text-zinc-300">
+                          {cert.note}
+                        </p>
+                      )}
                     </div>
-                    <h3 className="mt-2 font-display text-base font-semibold leading-snug text-white">
-                      {cert.title}
-                    </h3>
-                  </div>
 
-                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-xs text-zinc-400">
-                    {cert.focus}
-                  </p>
-                </Reveal>
-              ))}
+                    <p className="mt-4 border-t border-white/[0.06] pt-3 text-xs text-zinc-400">
+                      {cert.focus}
+                    </p>
+                  </Reveal>
+                );
+              })}
             </div>
           ) : (
             <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0B0B10] px-6 py-12 text-center">

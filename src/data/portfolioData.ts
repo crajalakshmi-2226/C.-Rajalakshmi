@@ -12,11 +12,16 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
-  summary: string;
-  overallScore: string;
-  scoreNumeric: number;
-  grade: string;
-  distinction: string;
+  summary?: string;
+  highlights?: string[];
+  technologies?: string[];
+  overallScore?: string;
+  scoreNumeric?: number;
+  grade?: string;
+  distinction?: string;
+  deliveryLabel?: string;
+  deliveryStatus?: string;
+  deliveryHighlight?: string;
 }
 
 export type SkillCategoryId =
@@ -59,6 +64,7 @@ export interface ProjectItem {
 }
 
 export type CertificationGroup =
+  | 'Recognitions'
   | 'Microsoft'
   | 'IBM SkillsBuild'
   | 'HP LIFE'
@@ -70,6 +76,7 @@ export interface CertificationItem {
   issuer: string;
   group: CertificationGroup;
   focus: string;
+  note?: string;
 }
 
 export interface EventItem {
@@ -96,7 +103,7 @@ export const PROFILE = {
   supportingText:
     'Transforming ideas into intelligent digital experiences through Artificial Intelligence, Machine Learning and modern web technologies.',
   photoUrl: '/assets/aistudio/file_00000000cd288211a92c7ae70d8a3679_aa1d582d.png',
-  resumeUrl: '/assets/aistudio/latest_resume_cfd4a7aa.pdf',
+  resumeUrl: '/assets/aistudio/latest_resume_226a599d.pdf',
   email: 'c.rajalakshmi12259@gmail.com',
   location: 'Tenkasi, Tamil Nadu, India',
   githubUrl: 'https://github.com/crajalakshmi-2226',
@@ -110,7 +117,7 @@ export const PROFILE = {
 };
 
 export const KEY_METRICS = [
-  { value: '8', label: 'AI & Web Projects' },
+  { value: '9', label: 'AI & Web Projects' },
   { value: '35+', label: 'Verified Certifications' },
   { value: '91.52%', label: 'AI Internship Score (A+)' },
   { value: '7.86 / 10', label: 'B.Tech AI & DS CGPA' },
@@ -155,6 +162,22 @@ export const EXPERIENCE: ExperienceItem[] = [
     grade: 'A+',
     distinction: 'Outstanding Performance',
   },
+  {
+    id: 'affordable-wear',
+    role: 'Freelance Full-Stack Web Developer',
+    organization: 'AFFORDABLE WEAR – Client Project',
+    period: 'Client Delivery',
+    highlights: [
+      'Independently designed and developed a full-stack e-commerce website.',
+      'Handled frontend, backend integration, database and deployment.',
+      'Implemented product browsing, cart, UPI payment workflow and order tracking.',
+      'Delivered the project successfully, achieving excellent client satisfaction.',
+    ],
+    technologies: ['Firebase', 'PostgreSQL', 'Vercel', 'Render'],
+    deliveryLabel: 'Client Delivery',
+    deliveryStatus: 'Delivered',
+    deliveryHighlight: 'Excellent Client Satisfaction',
+  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -187,7 +210,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Web Development & Tools',
     summary: 'Shipping responsive, cloud-deployed full-stack web interfaces with modern tooling.',
-    skills: ['HTML5', 'CSS3', 'Git', 'GitHub', 'VS Code', 'Vercel'],
+    skills: [
+      'Web Development',
+      'Frontend Developer',
+      'E-Commerce',
+      'HTML5',
+      'CSS3',
+      'Git',
+      'GitHub',
+      'VS Code',
+      'Vercel',
+    ],
   },
 ];
 
@@ -339,6 +372,22 @@ export const CERTIFICATIONS_SUMMARY =
   '35+ Certificates Across AI, Generative AI, Machine Learning, Data Science and Professional Skills';
 
 export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'cert-codesprint-2026',
+    title: 'Top 500 Rank — Codesprint 2026',
+    issuer: 'Elite Coders',
+    group: 'Recognitions',
+    note: 'Top 500 Rank among 15,000+ participants in Codesprint 2026! Grateful to Elite Coders for this recognition and wonderful learning experience.',
+    focus: 'Top 500 / 15,000+ Participants · Competitive Coding',
+  },
+  {
+    id: 'cert-sidp-2023',
+    title: 'School Innovation and Development Project (SIDP) 2023–24',
+    issuer: 'Government of Tamil Nadu · In My School Days',
+    group: 'Recognitions',
+    note: 'Certificate of Appreciation for participating in the School Innovation and Development Project (SIDP) 2023–24, organized by the Government of Tamil Nadu. A small milestone that reminds me where my journey of innovation began.',
+    focus: 'Certificate of Appreciation · Innovation Milestone',
+  },
   {
     id: 'cert-1',
     title: 'GenAI Powered Data Analytics',

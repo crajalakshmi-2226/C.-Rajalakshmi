@@ -56,7 +56,8 @@ export function filterCertifications(
     return (
       cert.title.toLowerCase().includes(normalized) ||
       cert.issuer.toLowerCase().includes(normalized) ||
-      cert.focus.toLowerCase().includes(normalized)
+      cert.focus.toLowerCase().includes(normalized) ||
+      Boolean(cert.note && cert.note.toLowerCase().includes(normalized))
     );
   });
 }

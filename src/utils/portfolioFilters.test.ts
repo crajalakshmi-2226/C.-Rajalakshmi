@@ -25,16 +25,19 @@ import { buildResumeLines, generateResumePdfBytes } from './resumePdf';
 
 test('portfolio dataset contains all verified entries without omissions', () => {
   assert.equal(PROFILE.name, 'C. Rajalakshmi');
-  assert.equal(PROFILE.resumeUrl, '/assets/aistudio/latest_resume_cfd4a7aa.pdf');
+  assert.equal(PROFILE.resumeUrl, '/assets/aistudio/latest_resume_226a599d.pdf');
+  assert.equal(KEY_METRICS[0].value, '9');
   assert.equal(PROJECTS.length, 8);
-  assert.equal(CERTIFICATIONS.length, 21);
+  assert.equal(CERTIFICATIONS.length, 23);
   assert.ok(CERTIFICATIONS_SUMMARY.startsWith('35+'));
   assert.equal(KEY_METRICS[1].value, '35+');
   assert.equal(TECHNICAL_EVENTS.length, 7);
   assert.equal(SKILL_GROUPS.length, 5);
   assert.equal(EDUCATION.length, 3);
-  assert.equal(EXPERIENCE.length, 1);
+  assert.equal(EXPERIENCE.length, 2);
   assert.equal(EXPERIENCE[0].overallScore, '91.52%');
+  assert.equal(EXPERIENCE[1].organization, 'AFFORDABLE WEAR – Client Project');
+  assert.deepEqual(EXPERIENCE[1].technologies, ['Firebase', 'PostgreSQL', 'Vercel', 'Render']);
 });
 
 test('filterProjects separates completed and currently developing projects', () => {
@@ -52,13 +55,20 @@ test('filterSkillGroups isolates requested category cleanly', () => {
   assert.equal(aiOnly.length, 1);
   assert.ok(aiOnly[0].skills.includes('Agentic AI'));
   assert.ok(aiOnly[0].skills.includes('Responsible AI'));
+  const webOnly = filterSkillGroups(SKILL_GROUPS, 'Web Development & Tools');
+  assert.ok(webOnly[0].skills.includes('Web Development'));
+  assert.ok(webOnly[0].skills.includes('Frontend Developer'));
+  assert.ok(webOnly[0].skills.includes('E-Commerce'));
 });
 
 test('filterCertifications filters by provider group and search query', () => {
+  assert.equal(filterCertifications(CERTIFICATIONS, 'Recognitions', '').length, 2);
   assert.equal(filterCertifications(CERTIFICATIONS, 'Microsoft', '').length, 4);
   assert.equal(filterCertifications(CERTIFICATIONS, 'IBM SkillsBuild', '').length, 3);
   assert.equal(filterCertifications(CERTIFICATIONS, 'HP LIFE', '').length, 7);
   assert.equal(filterCertifications(CERTIFICATIONS, 'All', 'MongoDB').length, 1);
+  assert.equal(filterCertifications(CERTIFICATIONS, 'All', 'SIDP').length, 1);
+  assert.equal(filterCertifications(CERTIFICATIONS, 'All', '15,000+').length, 1);
   assert.equal(filterCertifications(CERTIFICATIONS, 'All', 'nonexistent-xyz').length, 0);
 });
 
