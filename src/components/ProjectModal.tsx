@@ -108,15 +108,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#12121A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-purple-400/60"
-          >
-            <Github className="h-4 w-4" aria-hidden="true" />
-            <span>View Source on GitHub</span>
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#12121A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-purple-400/60"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              <span>View Source on GitHub</span>
+            </a>
+          )}
 
           {project.liveDemoUrl && (
             <a

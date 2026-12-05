@@ -12,9 +12,9 @@ import { ProjectModal } from './ProjectModal';
 import { Reveal } from './Reveal';
 
 const PROJECT_FILTERS: { label: string; value: ProjectFilter }[] = [
-  { label: 'All Projects (8)', value: 'All' },
-  { label: 'Completed (7)', value: 'Completed' },
-  { label: 'Currently Developing (1)', value: 'Currently Developing' },
+  { label: 'All Projects (9)', value: 'All' },
+  { label: 'Completed (8)', value: 'Completed' },
+  { label: 'Ongoing (1)', value: 'Currently Developing' },
 ];
 
 interface TiltCardProps {
@@ -124,16 +124,18 @@ function ProjectCard({ project, index, onInspect }: TiltCardProps) {
           {/* Action Links */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.title} GitHub repository`}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/12 bg-[#12121A] px-3.5 py-2 text-xs font-semibold text-zinc-100 whitespace-nowrap shrink-0 transition-colors hover:border-purple-400/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
-              >
-                <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>GitHub</span>
-              </a>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.title} GitHub repository`}
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/12 bg-[#12121A] px-3.5 py-2 text-xs font-semibold text-zinc-100 whitespace-nowrap shrink-0 transition-colors hover:border-purple-400/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                >
+                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+              )}
 
               {project.liveDemoUrl && (
                 <a
@@ -195,7 +197,7 @@ export function ProjectsSection() {
               Selected AI &amp; Full-Stack Builds
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-              Seven completed builds and one active platform in development, spanning wellness, mobility, fraud detection, career analytics, and visual safety monitoring.
+              Eight completed builds — including a live freelance e-commerce client platform — and one ongoing build spanning wellness, mobility, fraud detection, career analytics, and visual safety monitoring.
             </p>
           </div>
 

@@ -5,6 +5,7 @@ import {
   CERTIFICATIONS_SUMMARY,
   EDUCATION,
   EXPERIENCE,
+  INTERESTS,
   KEY_METRICS,
   PROFILE,
   PROJECTS,
@@ -27,7 +28,7 @@ test('portfolio dataset contains all verified entries without omissions', () => 
   assert.equal(PROFILE.name, 'C. Rajalakshmi');
   assert.equal(PROFILE.resumeUrl, '/assets/aistudio/latest_resume_226a599d.pdf');
   assert.equal(KEY_METRICS[0].value, '9');
-  assert.equal(PROJECTS.length, 8);
+  assert.equal(PROJECTS.length, 9);
   assert.equal(CERTIFICATIONS.length, 23);
   assert.ok(CERTIFICATIONS_SUMMARY.startsWith('35+'));
   assert.equal(KEY_METRICS[1].value, '35+');
@@ -38,12 +39,18 @@ test('portfolio dataset contains all verified entries without omissions', () => 
   assert.equal(EXPERIENCE[0].overallScore, '91.52%');
   assert.equal(EXPERIENCE[1].organization, 'AFFORDABLE WEAR – Client Project');
   assert.deepEqual(EXPERIENCE[1].technologies, ['Firebase', 'PostgreSQL', 'Vercel', 'Render']);
+  assert.ok(INTERESTS.includes('Web Development'));
+  assert.ok(INTERESTS.includes('Frontend Developer'));
+  assert.ok(INTERESTS.includes('E-Commerce'));
 });
 
 test('filterProjects separates completed and currently developing projects', () => {
-  assert.equal(filterProjects(PROJECTS, 'All').length, 8);
+  assert.equal(filterProjects(PROJECTS, 'All').length, 9);
   const completed = filterProjects(PROJECTS, 'Completed');
-  assert.equal(completed.length, 7);
+  assert.equal(completed.length, 8);
+  const affordableWear = completed.find((p) => p.slug === 'affordable-wear');
+  assert.ok(affordableWear);
+  assert.equal(affordableWear.liveDemoUrl, 'https://affordable-wears.vercel.app');
   const developing = filterProjects(PROJECTS, 'Currently Developing');
   assert.equal(developing.length, 1);
   assert.equal(developing[0].title, 'AuraVision');

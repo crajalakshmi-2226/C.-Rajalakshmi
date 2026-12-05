@@ -144,10 +144,12 @@ export function buildResumeLines(): PdfLine[] {
     for (const wrapped of wrapText(proj.description, 94)) {
       lines.push({ text: wrapped, size: 8.8, spacingAfter: 1.5 });
     }
-    const links = proj.liveDemoUrl
-      ? `GitHub: ${proj.githubUrl} | Live: ${proj.liveDemoUrl}`
-      : `GitHub: ${proj.githubUrl}`;
-    lines.push({ text: links, size: 8.5, spacingAfter: 4 });
+    const linkParts: string[] = [];
+    if (proj.githubUrl) linkParts.push(`GitHub: ${proj.githubUrl}`);
+    if (proj.liveDemoUrl) linkParts.push(`Live: ${proj.liveDemoUrl}`);
+    if (linkParts.length > 0) {
+      lines.push({ text: linkParts.join(' | '), size: 8.5, spacingAfter: 4 });
+    }
   }
 
   lines.push({ text: 'CERTIFICATIONS & LEARNING', size: 11, bold: true, spacingAfter: 4 });

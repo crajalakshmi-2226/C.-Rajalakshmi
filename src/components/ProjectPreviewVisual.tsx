@@ -201,6 +201,42 @@ export function ProjectPreviewVisual({ kind, title }: ProjectPreviewVisualProps)
         </div>
       )}
 
+      {kind === 'affordable-wear' && (
+        <div className="grid h-[calc(100%-2.25rem)] grid-cols-12 gap-3">
+          <div className="col-span-7 flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0D0D14] p-3">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-medium text-purple-300">Storefront Catalog</span>
+              <span className="font-mono text-[10px] text-zinc-400">Client Live</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-[10px]">
+              <div className="rounded-md border border-white/[0.06] bg-white/[0.03] p-2">
+                <div className="h-6 rounded bg-gradient-to-br from-purple-500/25 to-fuchsia-500/15" />
+                <div className="mt-1.5 font-medium text-zinc-200">Casual Wear</div>
+                <div className="font-mono text-[9px] text-purple-300">In Stock · Cart</div>
+              </div>
+              <div className="rounded-md border border-white/[0.06] bg-white/[0.03] p-2">
+                <div className="h-6 rounded bg-gradient-to-br from-fuchsia-500/25 to-purple-500/15" />
+                <div className="mt-1.5 font-medium text-zinc-200">Daily Essentials</div>
+                <div className="font-mono text-[9px] text-fuchsia-300">Quick Add</div>
+              </div>
+            </div>
+            <div className="text-[10px] text-zinc-500">Product Browsing &amp; Cart</div>
+          </div>
+          <div className="col-span-5 flex flex-col justify-between rounded-lg border border-purple-500/25 bg-[#0A0A14] p-3 text-[10px]">
+            <span className="font-medium text-white">Checkout Flow</span>
+            <div className="space-y-1.5">
+              <div className="rounded bg-purple-500/15 px-2 py-1 text-purple-200">
+                UPI Payment Ready
+              </div>
+              <div className="rounded bg-white/[0.04] px-2 py-1 text-zinc-300">
+                Order Tracking · Live
+              </div>
+            </div>
+            <span className="font-mono text-[9px] text-fuchsia-300">Firebase · PostgreSQL</span>
+          </div>
+        </div>
+      )}
+
       {kind === 'auravision' && (
         <div className="grid h-[calc(100%-2.25rem)] grid-cols-12 gap-3">
           <div className="col-span-8 relative flex flex-col justify-between rounded-lg border border-purple-500/30 bg-[#0A0A14] p-3">

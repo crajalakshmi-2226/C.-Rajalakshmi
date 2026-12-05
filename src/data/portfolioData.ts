@@ -47,6 +47,7 @@ export type ProjectPreviewKind =
   | 'gatekeepershield'
   | 'job-analyzer'
   | 'life-ve-buddy'
+  | 'affordable-wear'
   | 'auravision';
 
 export interface ProjectItem {
@@ -57,7 +58,7 @@ export interface ProjectItem {
   description: string;
   status: ProjectStatus;
   tags: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveDemoUrl?: string;
   previewKind: ProjectPreviewKind;
   highlights: string[];
@@ -350,6 +351,24 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     number: '08',
+    slug: 'affordable-wear',
+    title: 'AFFORDABLE WEAR',
+    subtitle: 'Full-Stack E-Commerce Client Project',
+    description:
+      'Independently designed and developed a full-stack e-commerce website as a freelance client project, covering frontend, backend integration, database, deployment, product browsing, cart, UPI payment workflow and order tracking.',
+    status: 'Completed',
+    tags: ['Firebase', 'PostgreSQL', 'Vercel', 'Render'],
+    liveDemoUrl: 'https://affordable-wears.vercel.app',
+    previewKind: 'affordable-wear',
+    highlights: [
+      'Independently designed and developed a full-stack e-commerce website',
+      'Handled frontend, backend integration, database and deployment',
+      'Implemented product browsing, cart, UPI payment workflow and order tracking',
+      'Delivered the project successfully, achieving excellent client satisfaction',
+    ],
+  },
+  {
+    number: '09',
     slug: 'auravision',
     title: 'AuraVision',
     subtitle: 'AI-Powered Safety Monitoring Platform',
@@ -592,6 +611,9 @@ export const INTERESTS: string[] = [
   'Generative AI',
   'Responsible AI',
   'Data Analytics',
+  'Web Development',
+  'Frontend Developer',
+  'E-Commerce',
   'Emerging Technologies',
   'Team Leadership',
   'Time Management',
